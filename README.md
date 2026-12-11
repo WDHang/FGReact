@@ -55,15 +55,32 @@ reaction ID. Use matching pooling and view settings when comparing vectors.
 
 ## Inspect functional-group fragmentation
 
-This command runs without model weights.
+This example fragments methyl acetate hydrolysis. The command runs without
+model weights.
 
 ```bash
-fgreact fragment --reaction 'CC(N)C(=O)O>>CC(=O)C(=O)O' \
+fgreact fragment --reaction 'COC(C)=O.O>>CC(=O)O.CO' \
   --output outputs/fragments.json
 ```
 
-The JSON contains AEFG tokens and molecule-local atom indices relative to the
-canonical SMILES in the result.
+The `tokens` field in the output contains the AEFG tokens and separators.
+
+```json
+[
+  "COC=O:2,1,4,0|d:2,1,3,0^b:2,4,2,4",
+  "C:3|d:3",
+  ".",
+  "O:0|d:0",
+  ">>",
+  "C:0|d:0",
+  "O=CO:1,2,3|d:1,2,2^b:1,2,2,4",
+  ".",
+  "CO:1,0|d:1,0"
+]
+```
+
+Each unit's atom indices refer to the canonical SMILES in the returned
+`reactants` and `products` lists.
 
 ## Input and tests
 

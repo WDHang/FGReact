@@ -18,5 +18,9 @@ dependencies = [
 [project.scripts]
 fgreact = "fgreact.cli:main"
 
+[tool.setuptools]
+include-package-data = false
+
 [tool.setuptools.packages.find]
-where = ["src"]
+include = ["fgreact", "fgreact.*"]
+namespaces = false

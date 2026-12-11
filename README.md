@@ -19,7 +19,7 @@ installation.
 
 ## Model weights
 
-The seed-3407, epoch-77 checkpoint is in `models/fgreact/`. The weights use
+The seed-3407, epoch-77 checkpoint is in `fgreact/models/`. The weights use
 [Git LFS](https://git-lfs.com/). Install Git LFS before cloning.
 
 ```bash
@@ -36,7 +36,7 @@ Use a trusted checkpoint.
 ## Predict EC3 classes
 
 ```bash
-fgreact predict --model models/fgreact --input examples/reactions.csv \
+fgreact predict --model fgreact/models --input examples/reactions.csv \
   --top-k 3 --output outputs/ec3_predictions.json
 ```
 
@@ -45,7 +45,7 @@ Predictions rank the model's 186 EC3 classes and include softmax scores.
 ## Extract reaction fingerprints
 
 ```bash
-fgreact embed --model models/fgreact --input examples/reactions.csv \
+fgreact embed --model fgreact/models --input examples/reactions.csv \
   --output outputs/reaction_vectors.npy
 ```
 
@@ -74,7 +74,7 @@ prediction and fingerprint extraction, use reactions that fit the checkpoint's
 
 ```bash
 python -m unittest discover -s tests -v
-FGREACT_MODEL=models/fgreact python -m unittest discover -s tests -v
+FGREACT_MODEL=fgreact/models python -m unittest discover -s tests -v
 ```
 
 The second command also checks inference with the real checkpoint.

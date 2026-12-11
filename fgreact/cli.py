@@ -20,7 +20,6 @@ def main():
             command.add_argument("--device", default="cpu")
             command.add_argument("--batch-size", type=int, default=16)
         if name == "predict":
-            command.add_argument("--top-k", type=int, default=3)
             command.add_argument("--cts-average", action="store_true")
         if name == "embed":
             command.add_argument("--pooling", choices=("pooler", "cls", "mean"), default="pooler")
@@ -47,8 +46,10 @@ def main():
     from .inference import FGReact, sha256
     model = FGReact(args.model, device=args.device)
     if args.command == "predict":
-        predictions = model.predict(reactions, top_k=args.top_k, batch_size=args.batch_size, cts_average=args.cts_average)
-        records = [dict(reaction_id=row["reaction_id"], reaction_smiles=row["reaction_smiles"], predictions=result)
+        predictions = model.predict(
+            reactions, batch_size=args.batch_size, cts_average=args.cts_average
+        )
+        records = [dict(reaction_id=row["reaction_id"], reaction_smiles=row["reaction_smiles"], prediction=result)
                    for row, result in zip(rows, predictions)]
         args.output.write_text(json.dumps(records, indent=2) + "\n")
     else:

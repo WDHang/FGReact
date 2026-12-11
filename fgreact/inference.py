@@ -78,15 +78,13 @@ class FGReact:
             yield self.model.augment_all_inputs(**encoded)
 
     @torch.no_grad()
-    def predict(self, reactions, top_k=3, batch_size=16, cts_average=False):
-        """Return EC3 labels and softmax scores, in input order.
+    def predict(self, reactions, *, batch_size=16, cts_average=False):
+        """Return one EC3 label and softmax score per reaction, in input order.
 
         Scores are not calibrated confidence estimates. Default predictions use
         the original view, as returned by the original classification forward.
         """
         self._check_inputs(reactions, batch_size)
-        if not 1 <= top_k <= self.config.num_labels:
-            raise ValueError("top_k must be between 1 and the number of EC3 labels")
         results = []
         for start in range(0, len(reactions), batch_size):
             encoded = self._batch(reactions[start:start + batch_size])
@@ -96,10 +94,9 @@ class FGReact:
                 features = output.pooler_output if self.model.use_pooler_for_classification else output.last_hidden_state[:, 0]
                 logits.append(self.model.classifier(features))
             scores = torch.stack(logits).mean(0).softmax(-1)
-            values, indices = scores.topk(top_k, dim=-1)
-            for row_values, row_indices in zip(values.cpu().tolist(), indices.cpu().tolist()):
-                results.append([dict(ec3=self.labels[str(index)], score=score)
-                                for index, score in zip(row_indices, row_values)])
+            values, indices = scores.max(dim=-1)
+            for score, index in zip(values.cpu().tolist(), indices.cpu().tolist()):
+                results.append(dict(ec3=self.labels[str(index)], score=score))
         return results
 
     @staticmethod

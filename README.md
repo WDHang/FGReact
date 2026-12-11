@@ -38,18 +38,17 @@ from fgreact import FGReact, fragment_reaction
 reaction = "CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1"
 model = FGReact("fgreact/models")
 
-predictions = model.predict([reaction])
+prediction = model.predict([reaction])[0]
 fingerprints = model.encode([reaction])
 fragments = fragment_reaction(reaction)
 
-print(predictions[0])
+print(prediction)
 print(fingerprints.shape)
 print(fragments["tokens"])
 ```
 
-- **EC3 prediction.** For each reaction, `predict` returns the three highest-scoring
-  EC3 labels and their softmax scores by default. Use `top_k=1` to return just
-  the highest-scoring label.
+- **EC3 prediction.** `predict` returns one record per reaction with the
+  highest-scoring `ec3` label and its softmax `score`.
 - **Reaction fingerprints.** `encode` returns an array with one 512-dimensional
   vector per reaction, so this example has shape `(1, 512)`. The default
   averages BERT pooler outputs from the original and CTS-swapped views.
@@ -68,7 +67,8 @@ fgreact embed --model fgreact/models --input reactions.csv --output outputs/reac
 fgreact fragment --input reactions.csv --output outputs/fragments.json
 ```
 
-The fingerprint output includes a companion `.rows.csv` that maps each vector
+The EC3 JSON output contains one `prediction` object per reaction. The
+fingerprint output includes a companion `.rows.csv` that maps each vector
 to its reaction ID. Pass `--device cuda` to prediction or fingerprint extraction
 to use a compatible CUDA installation. In Python, set `device="cuda"` when
 creating the model. Both interfaces use CPU by default.

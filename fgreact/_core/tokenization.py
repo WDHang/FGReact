@@ -1,3 +1,7 @@
+# Portions adapted from RXNFP.
+# Copyright 2020 RXN4Chemistry team / University of Bern
+# Upstream portions are licensed under MIT. See NOTICE.
+
 
 __all__ = ['get_default_tokenizer','SmilesTokenizer', 'FunctionGroupTokenizer', 'SmilesTokenizerWithAtomIndex']
 

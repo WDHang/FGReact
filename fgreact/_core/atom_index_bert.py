@@ -1,4 +1,10 @@
 # -*- coding: utf-8 -*-
+# Portions adapted from Hugging Face Transformers v4.18.0.
+# Copyright 2018 The Google AI Language Team Authors and The HuggingFace Inc. team.
+# Copyright (c) 2018, NVIDIA CORPORATION.  All rights reserved.
+# Upstream portions are licensed under Apache-2.0. See NOTICE.
+# FGReact modifies BERT to incorporate atom, distance, chirality, and bond annotations.
+
 """
 Custom BERT model with Atom Index Embeddings for fgreact.
 

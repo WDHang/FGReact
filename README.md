@@ -85,3 +85,10 @@ Datasets are distributed separately. The upstream sources are the
 [Lowe USPTO patent reaction dataset](https://figshare.com/articles/dataset/5104873),
 [EnzymeMap](https://github.com/hesther/enzymemap), and
 [Rhea](https://www.rhea-db.org/help/download).
+
+## License
+
+The [MIT license](LICENSE) applies to the original FGReact software and its
+documentation. The [third-party notices](NOTICE) give the applicable terms
+for incorporated upstream code. Model files in `fgreact/models/` and
+datasets are subject to the terms of their respective rights holders.

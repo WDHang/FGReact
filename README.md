@@ -38,12 +38,12 @@ Use a trusted checkpoint.
 Acetaldehyde and 3-hydroxybenzaldehyde form
 (2S)-2-hydroxy-1-(3-hydroxyphenyl)propan-1-one.
 
+After installation, run the commands below in a terminal from the repository root.
+
 ## Predict EC3 classes
 
 ```bash
-fgreact predict --model fgreact/models \
-  --reaction 'CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1' \
-  --top-k 3 --output outputs/ec3_predictions.json
+fgreact predict --model fgreact/models --reaction 'CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1' --top-k 3 --output outputs/ec3_predictions.json
 ```
 
 Predictions rank the model's 186 EC3 classes and include softmax scores.
@@ -51,9 +51,7 @@ Predictions rank the model's 186 EC3 classes and include softmax scores.
 ## Extract reaction fingerprints
 
 ```bash
-fgreact embed --model fgreact/models \
-  --reaction 'CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1' \
-  --output outputs/reaction_vectors.npy
+fgreact embed --model fgreact/models --reaction 'CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1' --output outputs/reaction_vectors.npy
 ```
 
 The default fingerprint averages BERT pooler outputs from the original and
@@ -65,8 +63,7 @@ reaction ID. Use matching pooling and view settings when comparing vectors.
 This command runs without model weights.
 
 ```bash
-fgreact fragment --reaction 'CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1' \
-  --output outputs/fragments.json
+fgreact fragment --reaction 'CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1' --output outputs/fragments.json
 ```
 
 The `tokens` field in the output contains the AEFG tokens and separators.

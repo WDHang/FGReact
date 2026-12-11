@@ -91,19 +91,12 @@ The `tokens` field in the output contains the AEFG tokens and separators.
 Each unit's atom indices refer to the canonical SMILES in the returned
 `reactants` and `products` lists.
 
-## Input and tests
+## Input format
 
 Use unmapped reaction SMILES in `reactants>>products` form, with `.` between
 molecules. For batch input, pass a CSV with `reaction_id` and `reaction_smiles`
 columns to `--input`. For prediction and fingerprint extraction, use reactions
 that fit the checkpoint's 512-token limit, including special tokens.
-
-```bash
-python -m unittest discover -s tests -v
-FGREACT_MODEL=fgreact/models python -m unittest discover -s tests -v
-```
-
-The second command also checks inference with the real checkpoint.
 
 ## Data sources
 

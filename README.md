@@ -19,15 +19,17 @@ installation.
 
 ## Model weights
 
-Download the [seed-3407 model bundle](https://github.com/WDHang/FGReact/releases/tag/v0.1.0).
-Extract the model bundle from the repository root.
+The seed-3407, epoch-77 checkpoint is in `models/fgreact/`. The weights use
+[Git LFS](https://git-lfs.com/). Install Git LFS before cloning.
 
 ```bash
-unzip fgreact-seed-3407-model.zip
+git lfs install
+git clone https://github.com/WDHang/FGReact.git
+cd FGReact
 ```
 
-The checkpoint is from seed 3407, epoch 77. The archive places the model
-configuration, vocabulary, EC3 label map, and weights under `models/fgreact/`.
+From an existing checkout, run `git lfs pull` to download the weights. The
+model configuration, vocabulary, and EC3 label map accompany the checkpoint.
 FGReact verifies the weights, vocabulary, and label-map checksums before loading.
 Use a trusted checkpoint.
 

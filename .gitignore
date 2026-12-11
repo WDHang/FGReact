@@ -6,7 +6,13 @@ __pycache__/
 build/
 dist/
 outputs/
-models/
+models/*
+!models/fgreact/
+models/fgreact/*
+!models/fgreact/config.json
+!models/fgreact/label_map.json
+!models/fgreact/pytorch_model.bin
+!models/fgreact/vocab.txt
 data/
 fgreact-*.zip
 .DS_Store

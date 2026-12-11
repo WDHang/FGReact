@@ -79,10 +79,9 @@ class FGReact:
 
     @torch.no_grad()
     def predict(self, reactions, *, batch_size=16, cts_average=False):
-        """Return one EC3 label and softmax score per reaction, in input order.
+        """Return one EC3 label per reaction, in input order.
 
-        Scores are not calibrated confidence estimates. Default predictions use
-        the original view, as returned by the original classification forward.
+        Predictions use the original view by default.
         """
         self._check_inputs(reactions, batch_size)
         results = []
@@ -93,10 +92,8 @@ class FGReact:
                 output = self.model.bert(**view, return_dict=True)
                 features = output.pooler_output if self.model.use_pooler_for_classification else output.last_hidden_state[:, 0]
                 logits.append(self.model.classifier(features))
-            scores = torch.stack(logits).mean(0).softmax(-1)
-            values, indices = scores.max(dim=-1)
-            for score, index in zip(values.cpu().tolist(), indices.cpu().tolist()):
-                results.append(dict(ec3=self.labels[str(index)], score=score))
+            indices = torch.stack(logits).mean(0).argmax(dim=-1)
+            results.extend(self.labels[str(index)] for index in indices.cpu().tolist())
         return results
 
     @staticmethod

@@ -49,8 +49,10 @@ def main():
         predictions = model.predict(
             reactions, batch_size=args.batch_size, cts_average=args.cts_average
         )
-        records = [dict(reaction_id=row["reaction_id"], reaction_smiles=row["reaction_smiles"], prediction=result)
-                   for row, result in zip(rows, predictions)]
+        records = [
+            dict(reaction_id=row["reaction_id"], reaction_smiles=row["reaction_smiles"], ec3=ec3)
+            for row, ec3 in zip(rows, predictions)
+        ]
         args.output.write_text(json.dumps(records, indent=2) + "\n")
     else:
         import numpy as np

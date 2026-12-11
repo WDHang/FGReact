@@ -33,6 +33,16 @@ model configuration, vocabulary, and EC3 label map accompany the checkpoint.
 FGReact verifies the weights, vocabulary, and label-map checksums before loading.
 Use a trusted checkpoint.
 
+## Example reaction
+
+All three commands below use the reaction shown in Fig. 2a of the FGReact
+manuscript. Acetaldehyde and 3-hydroxybenzaldehyde form
+(2S)-2-hydroxy-1-(3-hydroxyphenyl)propan-1-one.
+
+```text
+CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1
+```
+
 ## Predict EC3 classes
 
 ```bash
@@ -55,27 +65,28 @@ reaction ID. Use matching pooling and view settings when comparing vectors.
 
 ## Inspect functional-group fragmentation
 
-This example fragments methyl acetate hydrolysis. The command runs without
-model weights.
+This command runs without model weights.
 
 ```bash
-fgreact fragment --reaction 'COC(C)=O.O>>CC(=O)O.CO' \
-  --output outputs/fragments.json
+fgreact fragment --input examples/reactions.csv --output outputs/fragments.json
 ```
 
 The `tokens` field in the output contains the AEFG tokens and separators.
 
 ```json
 [
-  "COC=O:2,1,4,0|d:2,1,3,0^b:2,4,2,4",
-  "C:3|d:3",
+  "C:0|d:0",
+  "C=O:2,1|d:2,1^b:1,2,2,4",
   ".",
-  "O:0|d:0",
+  "C=O:1,0|d:1,0^b:0,1,2,4",
+  "c1ccccc1:2,3,4,5,6,8|d:2,3,4,5,4,3",
+  "cO:7,6|d:5,4",
   ">>",
   "C:0|d:0",
-  "O=CO:1,2,3|d:1,2,2^b:1,2,2,4",
-  ".",
-  "CO:1,0|d:1,0"
+  "CO:2,1|d:2,1^s:1,3",
+  "C=O:4,3|d:3,2^b:3,4,2,4",
+  "c1ccccc1:5,6,7,8,9,11|d:3,4,5,6,5,4",
+  "cO:10,9|d:6,5"
 ]
 ```
 

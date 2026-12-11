@@ -1379,5 +1379,5 @@ def get_atom_env_for_compound(compound_smiles):
 
 
 if __name__ == "__main__":
-    reaction_smiles = "COC(C)=O.O>>CC(=O)O.CO"
+    reaction_smiles = "CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1"
     print("\n".join(get_atom_env_for_rxn(reaction_smiles)))

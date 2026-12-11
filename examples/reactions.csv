@@ -1,0 +1,3 @@
+reaction_id,reaction_smiles
+alcohol_oxidation,CCO>>CC=O
+alanine_transamination,CC(N)C(=O)O.O=C(O)CCC(=O)C(=O)O>>CC(=O)C(=O)O.NC(CCC(=O)O)C(=O)O

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fgreact"
+version = "0.1.0"
+description = "Functional-group reaction representations and third-level EC prediction"
+readme = "README.md"
+requires-python = ">=3.8,<3.11"
+dependencies = [
+    "numpy>=1.21,<1.24",
+    "torch==1.13.0",
+    "transformers==4.18.0",
+    "rdkit==2023.3.2",
+]
+
+[project.scripts]
+fgreact = "fgreact.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

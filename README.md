@@ -1,0 +1,86 @@
+# FGReact
+
+FGReact applies functional-group tokenization to biochemical reactions. It
+predicts third-level Enzyme Commission (EC3) classes, extracts 512-dimensional
+reaction fingerprints, and exposes the underlying functional-group fragmentation.
+
+## Installation
+
+Run the commands from the repository root. The environment uses Python 3.9.
+
+```bash
+conda env create -f environment.yml
+conda activate fgreact
+```
+
+With a compatible Python 3.8–3.10 environment, run `python -m pip install -e .`.
+CPU is the default. Pass `--device cuda` to run inference with a compatible CUDA
+installation.
+
+## Model weights
+
+Download the [seed-3407 model bundle](https://github.com/WDHang/FGReact/releases/tag/v0.1.0).
+Extract the model bundle from the repository root.
+
+```bash
+unzip fgreact-seed-3407-model.zip
+```
+
+The checkpoint is from seed 3407, epoch 77. The archive places the model
+configuration, vocabulary, EC3 label map, and weights under `models/fgreact/`.
+FGReact verifies the weights, vocabulary, and label-map checksums before loading.
+Use a trusted checkpoint.
+
+## Predict EC3 classes
+
+```bash
+fgreact predict --model models/fgreact --input examples/reactions.csv \
+  --top-k 3 --output outputs/ec3_predictions.json
+```
+
+Predictions rank the model's 186 EC3 classes and include softmax scores.
+
+## Extract reaction fingerprints
+
+```bash
+fgreact embed --model models/fgreact --input examples/reactions.csv \
+  --output outputs/reaction_vectors.npy
+```
+
+The default fingerprint averages BERT pooler outputs from the original and
+CTS-swapped views. The companion `.rows.csv` maps each output row to its input
+reaction ID. Use matching pooling and view settings when comparing vectors.
+
+## Inspect functional-group fragmentation
+
+This command runs without model weights.
+
+```bash
+fgreact fragment --reaction 'CC(N)C(=O)O>>CC(=O)C(=O)O' \
+  --output outputs/fragments.json
+```
+
+The JSON contains AEFG tokens and molecule-local atom indices relative to the
+canonical SMILES in the result.
+
+## Input and tests
+
+Use unmapped reaction SMILES in `reactants>>products` form, with `.` between
+molecules. CSV inputs require `reaction_id` and `reaction_smiles` columns. For
+prediction and fingerprint extraction, use reactions that fit the checkpoint's
+512-token limit, including special tokens.
+
+```bash
+python -m unittest discover -s tests -v
+FGREACT_MODEL=models/fgreact python -m unittest discover -s tests -v
+```
+
+The second command also checks inference with the real checkpoint.
+
+## Data sources
+
+The seed-3407 biochemical split contains 32,269 reactions across 186 EC3 classes.
+Datasets are distributed separately. The upstream sources are the
+[Lowe USPTO patent reaction dataset](https://figshare.com/articles/dataset/5104873),
+[EnzymeMap](https://github.com/hesther/enzymemap), and
+[Rhea](https://www.rhea-db.org/help/download).

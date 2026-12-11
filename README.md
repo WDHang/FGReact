@@ -6,94 +6,78 @@ reaction fingerprints, and exposes the underlying functional-group fragmentation
 
 ## Installation
 
-Run the commands from the repository root. The environment uses Python 3.9.
-
-```bash
-conda env create -f environment.yml
-conda activate fgreact
-```
-
-With a compatible Python 3.8–3.10 environment, run `python -m pip install -e .`.
-CPU is the default. Pass `--device cuda` to run inference with a compatible CUDA
-installation.
-
-## Model weights
-
-The seed-3407, epoch-77 checkpoint is in `fgreact/models/`. The weights use
-[Git LFS](https://git-lfs.com/). Install Git LFS before cloning.
+Install [Git LFS](https://git-lfs.com/) before cloning. The Conda environment
+uses Python 3.9.
 
 ```bash
 git lfs install
 git clone https://github.com/WDHang/FGReact.git
 cd FGReact
+conda env create -f environment.yml
+conda activate fgreact
 ```
 
-From an existing checkout, run `git lfs pull` to download the weights. The
-model configuration, vocabulary, and EC3 label map accompany the checkpoint.
-FGReact verifies the weights, vocabulary, and label-map checksums before loading.
-Use a trusted checkpoint.
+With a compatible Python 3.8–3.10 environment, run `python -m pip install -e .`
+from the repository root.
 
-## Example reaction
+## Model weights
 
-Acetaldehyde and 3-hydroxybenzaldehyde form
-(2S)-2-hydroxy-1-(3-hydroxyphenyl)propan-1-one.
+The seed-3407, epoch-77 checkpoint is in `fgreact/models/`. Run `git lfs pull`
+from an existing checkout to download the weights. The model configuration,
+vocabulary, and EC3 label map accompany the checkpoint. FGReact verifies the
+weights, vocabulary, and label-map checksums before loading.
 
-After installation, run the commands below in a terminal from the repository root.
+## Python usage
 
-## Predict EC3 classes
+Run this example from the repository root. The reaction combines acetaldehyde
+and 3-hydroxybenzaldehyde to form (2S)-2-hydroxy-1-(3-hydroxyphenyl)propan-1-one.
+
+```python
+from fgreact import FGReact, fragment_reaction
+
+reaction = "CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1"
+model = FGReact("fgreact/models")
+
+predictions = model.predict([reaction])
+fingerprints = model.encode([reaction])
+fragments = fragment_reaction(reaction)
+
+print(predictions[0])
+print(fingerprints.shape)
+print(fragments["tokens"])
+```
+
+- **EC3 prediction.** For each reaction, `predict` returns the three highest-scoring
+  EC3 labels and their softmax scores by default. Use `top_k=1` to return just
+  the highest-scoring label.
+- **Reaction fingerprints.** `encode` returns an array with one 512-dimensional
+  vector per reaction, so this example has shape `(1, 512)`. The default
+  averages BERT pooler outputs from the original and CTS-swapped views.
+- **Functional-group fragmentation.** `fragment_reaction` returns the AEFG
+  tokens and molecule-local atom indices for the canonical SMILES in
+  `reactants` and `products`. This function works without model weights.
+
+## Command-line usage
+
+For batch processing, supply a CSV named `reactions.csv` with `reaction_id` and
+`reaction_smiles` columns.
 
 ```bash
-fgreact predict --model fgreact/models --reaction 'CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1' --top-k 3 --output outputs/ec3_predictions.json
+fgreact predict --model fgreact/models --input reactions.csv --output outputs/ec3_predictions.json
+fgreact embed --model fgreact/models --input reactions.csv --output outputs/reaction_vectors.npy
+fgreact fragment --input reactions.csv --output outputs/fragments.json
 ```
 
-Predictions rank the model's 186 EC3 classes and include softmax scores.
-
-## Extract reaction fingerprints
-
-```bash
-fgreact embed --model fgreact/models --reaction 'CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1' --output outputs/reaction_vectors.npy
-```
-
-The default fingerprint averages BERT pooler outputs from the original and
-CTS-swapped views. The companion `.rows.csv` maps each output row to its input
-reaction ID. Use matching pooling and view settings when comparing vectors.
-
-## Inspect functional-group fragmentation
-
-This command runs without model weights.
-
-```bash
-fgreact fragment --reaction 'CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1' --output outputs/fragments.json
-```
-
-The `tokens` field in the output contains the AEFG tokens and separators.
-
-```json
-[
-  "C:0|d:0",
-  "C=O:2,1|d:2,1^b:1,2,2,4",
-  ".",
-  "C=O:1,0|d:1,0^b:0,1,2,4",
-  "c1ccccc1:2,3,4,5,6,8|d:2,3,4,5,4,3",
-  "cO:7,6|d:5,4",
-  ">>",
-  "C:0|d:0",
-  "CO:2,1|d:2,1^s:1,3",
-  "C=O:4,3|d:3,2^b:3,4,2,4",
-  "c1ccccc1:5,6,7,8,9,11|d:3,4,5,6,5,4",
-  "cO:10,9|d:6,5"
-]
-```
-
-Each unit's atom indices refer to the canonical SMILES in the returned
-`reactants` and `products` lists.
+The fingerprint output includes a companion `.rows.csv` that maps each vector
+to its reaction ID. Pass `--device cuda` to prediction or fingerprint extraction
+to use a compatible CUDA installation. In Python, set `device="cuda"` when
+creating the model. Both interfaces use CPU by default.
 
 ## Input format
 
 Use unmapped reaction SMILES in `reactants>>products` form, with `.` between
-molecules. For batch input, pass a CSV with `reaction_id` and `reaction_smiles`
-columns to `--input`. For prediction and fingerprint extraction, use reactions
-that fit the checkpoint's 512-token limit, including special tokens.
+molecules. For prediction and fingerprint extraction, use reactions that fit
+the checkpoint's 512-token limit, including special tokens.
 
 ## Data sources
 

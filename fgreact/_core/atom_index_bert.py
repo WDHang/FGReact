@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Custom BERT model with Atom Index Embeddings for FGRXNFP.
+Custom BERT model with Atom Index Embeddings for fgreact.
 
 This module extends BERT to incorporate atom index information from functional groups.
 Input format: ['CN:0,1', 'C:2', 'O=CO:3,4,5', ...]
@@ -656,7 +656,7 @@ class BertForMaskedLMWithAtomIndex(BertPreTrainedModel):
     """
     BERT for Masked Language Modeling with Atom Index, Distance, Chirality and Bond Embeddings.
     
-    Used for pre-training FGRXNFP on reaction data.
+    Used for pre-training fgreact on reaction data.
     """
     _tied_weights_keys = ["predictions.decoder.bias", "predictions.decoder.weight"]
     
@@ -752,7 +752,7 @@ class BertForSequenceClassificationWithAtomIndex(BertPreTrainedModel):
     """
     BERT for Sequence Classification with Atom Index, Distance, Chirality and Bond Embeddings.
     
-    Used for fine-tuning FGRXNFP on classification tasks.
+    Used for fine-tuning fgreact on classification tasks.
     """
     
     def __init__(self, config: BertConfig, max_atom_idx: int = 560, max_distance: int = 360):
@@ -1193,34 +1193,6 @@ class BertForSequenceClassificationWithAtomIndexAndTokenExchange(BertPreTrainedM
             return_dict=return_dict,
         )
 
-        # print("=== ORIGINAL input_ids ===")
-        # print(input_ids[0].tolist())
-
-        # print("=== distances ===")
-        # # print(distances[0].tolist())
-        # print(distances[0][1].tolist())
-        # print(distances[0][2].tolist())
-        # print(distances[0][3].tolist())
-        # print(distances[0][4].tolist())
-        # print(distances[0][5].tolist())
-        # print(distances[0][6].tolist())
-        # print(distances[0][7].tolist())
-        # print(distances[0][8].tolist())
-        
-        # print("=== AUG input_ids ===")
-        # print(augmented_inputs['input_ids'][0].tolist())
-
-        # print("=== AUG distances ===")
-        # print(augmented_inputs['distances'][0][1].tolist())
-        # print(augmented_inputs['distances'][0][2].tolist())
-        # print(augmented_inputs['distances'][0][3].tolist())
-        # print(augmented_inputs['distances'][0][4].tolist())
-        # print(augmented_inputs['distances'][0][5].tolist())
-        # print(augmented_inputs['distances'][0][6].tolist())
-        # print(augmented_inputs['distances'][0][7].tolist())
-        # print(augmented_inputs['distances'][0][8].tolist())
-      
-
         if self.use_pooler_for_classification and outputs_aug[1] is not None:
             pooled_output_aug = outputs_aug[1]
         else:
@@ -1518,34 +1490,6 @@ class BertForSequenceClassificationWithAtomIndexAndSupCon(BertPreTrainedModel):
             return_dict=return_dict,
         )
 
-
-        # print("=== ORIGINAL input_ids ===")
-        # print(input_ids[0].tolist())
-
-        # print("=== distances ===")
-        # # print(distances[0].tolist())
-        # print(distances[0][1].tolist())
-        # print(distances[0][2].tolist())
-        # print(distances[0][3].tolist())
-        # print(distances[0][4].tolist())
-        # print(distances[0][5].tolist())
-        # print(distances[0][6].tolist())
-        # print(distances[0][7].tolist())
-        # print(distances[0][8].tolist())
-        
-        # print("=== AUG input_ids ===")
-        # print(augmented_inputs['input_ids'][0].tolist())
-
-        # print("=== AUG distances ===")
-        # print(augmented_inputs['distances'][0][1].tolist())
-        # print(augmented_inputs['distances'][0][2].tolist())
-        # print(augmented_inputs['distances'][0][3].tolist())
-        # print(augmented_inputs['distances'][0][4].tolist())
-        # print(augmented_inputs['distances'][0][5].tolist())
-        # print(augmented_inputs['distances'][0][6].tolist())
-        # print(augmented_inputs['distances'][0][7].tolist())
-        # print(augmented_inputs['distances'][0][8].tolist())
-        
         if self.use_pooler_for_classification and outputs_aug[1] is not None:
             pooled_output_aug = outputs_aug[1]
         else:

@@ -59,7 +59,6 @@ def is_amide_n_bond(mol, c_idx, n_idx):
         
         c_atom = mol.GetAtomWithIdx(c_idx)
         n_atom = mol.GetAtomWithIdx(n_idx)
-        # print(n_atom)
         bond_cn = mol.GetBondBetweenAtoms(c_idx, n_idx)
 
         
@@ -72,7 +71,6 @@ def is_amide_n_bond(mol, c_idx, n_idx):
               
                     for neighbor in n_atom_amide.GetNeighbors():
                         if neighbor.GetSymbol() == 'O':
-                            # print(neighbor.GetSymbol())
                             bond_co = mol.GetBondBetweenAtoms(amide_c_idx, neighbor.GetIdx())
                             if bond_co and bond_co.GetBondTypeAsDouble() == 2.0:  
                                 
@@ -119,12 +117,10 @@ def is_amide_o_bond(mol, c_idx, o_idx):
         for neighbor in n_atom.GetNeighbors():
             if neighbor.GetSymbol() == 'C' and neighbor.GetIdx() != c_idx:    
                 amide_c_idx = neighbor.GetIdx()
-                # print(amide_c_idx)
                 n_atom_amide = mol.GetAtomWithIdx(amide_c_idx)
                 
                 for neighbor in n_atom_amide.GetNeighbors():
                     if neighbor.GetSymbol() == 'N'and not neighbor.IsInRing():
-                        # print(neighbor.GetIdx())
                         bond_co = mol.GetBondBetweenAtoms(amide_c_idx, neighbor.GetIdx())
                         if bond_co and bond_co.GetBondTypeAsDouble() == 1.0:  
                             
@@ -422,22 +418,17 @@ def get_carbon_environments(mol):
                             (neighbor.GetSymbol() == 'O' and not neighbor.IsInRing()):
                             
                             if not (is_amide_c_bond(mol, atom_idx)):
-                                # print(atom_idx)
                                 if  (is_amide_n_bond(mol, atom_idx, neighbor_idx)):
-                                    # print(neighbor_idx)
                                 
                                     if neighbor.GetSymbol() == 'N':
                                         continue
                             if  (is_amide_o_bond(mol, atom_idx, neighbor_idx)):
-                                # print(neighbor_idx)
                                 if neighbor.GetSymbol() == 'O' and  is_amide_n_bond(mol, atom_idx, neighbor_idx):
                                     continue
 
 
                             if not (is_three_n_c_bond(mol, atom_idx)):
-                                # print(atom_idx)
                                 if (is_three_n_bond(mol, atom_idx, neighbor_idx)):
-                                    # print(neighbor_idx)
                                     # if neighbor.GetSymbol() == 'N':
                                     if neighbor.GetSymbol() == 'N' and not is_amide_n_bond(mol, atom_idx, neighbor_idx):
                                         continue
@@ -447,7 +438,6 @@ def get_carbon_environments(mol):
                                         continue
 
                             if not (is_s_c_bond(mol, atom_idx)):
-                                # print(atom_idx)
                                 if  (is_amide_n_bond(mol, atom_idx, neighbor_idx)): 
                                 
                                     if neighbor.GetSymbol() == 'S':
@@ -769,7 +759,6 @@ def is_amide_bond(mol, atom_idx):
             if neighbor.GetSymbol() == 'C':
                 for second_neighbor in neighbor.GetNeighbors():
                     if second_neighbor.GetSymbol() == 'N' and not second_neighbor.IsInRing():
-                        # print(f"{atom_idx} (O) is amide bond")
                         return True  
 
     return False  
@@ -799,7 +788,6 @@ def is_amide_s_bond(mol, atom_idx):
 def is_cnoc_bond(mol, atom_idx):
     """Check the central or terminal carbon in a C-N-O-C environment."""
     atom = mol.GetAtomWithIdx(atom_idx)
-    # print(f"Checking is_cnoc for {atom_idx} ({atom.GetSymbol()})")
     if atom.GetSymbol() != 'C':
         return False
         
@@ -815,15 +803,11 @@ def is_cnoc_bond(mol, atom_idx):
                              
         # Case 2: C is attached to O (C-O-N-C)
         elif neighbor.GetSymbol() == 'O':
-            # print(f"  Atom {atom_idx} has O neighbor {neighbor.GetIdx()}")
             for o_neighbor in neighbor.GetNeighbors():
                 if o_neighbor.GetSymbol() == 'N':
-                    # print(f"    O neighbor {neighbor.GetIdx()} has N neighbor {o_neighbor.GetIdx()}")
                     
                     for n_neighbor in o_neighbor.GetNeighbors():
-                        # print(f"      N neighbor {o_neighbor.GetIdx()} has neighbor {n_neighbor.GetIdx()} ({n_neighbor.GetSymbol()})")
                         if n_neighbor.GetIdx() != neighbor.GetIdx() and n_neighbor.GetSymbol() == 'C':
-                            # print(f"      MATCH: C-O-N-C found!")
                             return True
     return False
 
@@ -850,7 +834,6 @@ def is_tren_bond(mol, atom_idx):
 
                 
                 if n_count == 3:
-                    # print(f"Atom {atom_idx} (N) is part of a TREN bond (excluding ring N)")
                     return True
 
     return False 
@@ -1147,7 +1130,6 @@ def merge_environments(carbon_env, non_carbon_env):
         return item
     merged_env_new = [simplify_env(item) for item in merged_env_new]
     merged_env_new = filter_unique_elements(merged_env_new)
-    # print(merged_env_new)
     processed_env = process_merged_env(merged_env_new)
 
     return processed_env
@@ -1394,3 +1376,8 @@ def get_atom_env_for_compound(compound_smiles):
     if compound_atom_env:
         compound_atom_env.pop()
     return compound_atom_env
+
+
+if __name__ == "__main__":
+    reaction_smiles = "COC(C)=O.O>>CC(=O)O.CO"
+    print("\n".join(get_atom_env_for_rxn(reaction_smiles)))

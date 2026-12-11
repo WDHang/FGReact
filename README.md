@@ -35,18 +35,14 @@ Use a trusted checkpoint.
 
 ## Example reaction
 
-All three commands below use the reaction shown in Fig. 2a of the FGReact
-manuscript. Acetaldehyde and 3-hydroxybenzaldehyde form
+Acetaldehyde and 3-hydroxybenzaldehyde form
 (2S)-2-hydroxy-1-(3-hydroxyphenyl)propan-1-one.
-
-```text
-CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1
-```
 
 ## Predict EC3 classes
 
 ```bash
-fgreact predict --model fgreact/models --input examples/reactions.csv \
+fgreact predict --model fgreact/models \
+  --reaction 'CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1' \
   --top-k 3 --output outputs/ec3_predictions.json
 ```
 
@@ -55,7 +51,8 @@ Predictions rank the model's 186 EC3 classes and include softmax scores.
 ## Extract reaction fingerprints
 
 ```bash
-fgreact embed --model fgreact/models --input examples/reactions.csv \
+fgreact embed --model fgreact/models \
+  --reaction 'CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1' \
   --output outputs/reaction_vectors.npy
 ```
 
@@ -68,7 +65,8 @@ reaction ID. Use matching pooling and view settings when comparing vectors.
 This command runs without model weights.
 
 ```bash
-fgreact fragment --input examples/reactions.csv --output outputs/fragments.json
+fgreact fragment --reaction 'CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1' \
+  --output outputs/fragments.json
 ```
 
 The `tokens` field in the output contains the AEFG tokens and separators.
@@ -96,9 +94,9 @@ Each unit's atom indices refer to the canonical SMILES in the returned
 ## Input and tests
 
 Use unmapped reaction SMILES in `reactants>>products` form, with `.` between
-molecules. CSV inputs require `reaction_id` and `reaction_smiles` columns. For
-prediction and fingerprint extraction, use reactions that fit the checkpoint's
-512-token limit, including special tokens.
+molecules. For batch input, pass a CSV with `reaction_id` and `reaction_smiles`
+columns to `--input`. For prediction and fingerprint extraction, use reactions
+that fit the checkpoint's 512-token limit, including special tokens.
 
 ```bash
 python -m unittest discover -s tests -v

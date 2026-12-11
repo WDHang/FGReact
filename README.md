@@ -78,13 +78,11 @@ Use unmapped reaction SMILES in `reactants>>products` form, with `.` between
 molecules. For prediction and fingerprint extraction, use reactions that fit
 the checkpoint's 512-token limit, including special tokens.
 
-## Data sources
+## Data
 
-The seed-3407 biochemical split contains 32,269 reactions across 186 EC3 classes.
-Datasets are distributed separately. The upstream sources are the
-[Lowe USPTO patent reaction dataset](https://figshare.com/articles/dataset/5104873),
-[EnzymeMap](https://github.com/hesther/enzymemap), and
-[Rhea](https://www.rhea-db.org/help/download).
+The [data directory](data/README.md) contains the USPTO chemical pretraining
+splits, the EnzymeMap seed-3407 split, and the external Rhea EC3 evaluation set.
+It lists the file formats, reaction counts, sources, and applicable data terms.
 
 ## License
 

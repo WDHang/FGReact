@@ -11,6 +11,11 @@ fgreact/models/*
 !fgreact/models/label_map.json
 !fgreact/models/pytorch_model.bin
 !fgreact/models/vocab.txt
-data/
+/data/*
+!/data/README.md
+!/data/enzymemap_seed_3407.csv
+!/data/rhea_external_ec3.csv
+!/data/uspto_train.txt.gz
+!/data/uspto_validation.txt.gz
 fgreact-*.zip
 .DS_Store

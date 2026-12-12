@@ -104,6 +104,8 @@ print(fingerprints.shape)  # (1, 512)
 `encode` returns a 512-dimensional vector per reaction. By default it averages
 BERT pooler outputs from the original and molecule-reordered views.
 
+FGReact fingerprints can serve as reaction features for downstream tasks such as enzyme–reaction matching.
+
 ### 4. Attention visualization
 
 Install the plotting extra from the repository root.

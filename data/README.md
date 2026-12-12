@@ -15,7 +15,7 @@ RDKit-parseable reactions. The gzip archives preserve the original split
 contents and order. Use
 `git lfs pull` to retrieve the archives if the clone contains LFS pointers.
 
-Source and upstream terms. [Daniel Lowe, Chemical reactions from US patents (1976–Sep 2016)](https://doi.org/10.6084/m9.figshare.5104873), [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+Original USPTO dataset. [Lowe, D. *Chemical reactions from US patents (1976–Sep2016)* (Figshare, 2017)](https://doi.org/10.6084/m9.figshare.5104873). Upstream license. [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## FGReact-curated EnzymeMap
 

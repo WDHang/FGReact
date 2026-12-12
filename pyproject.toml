@@ -15,6 +15,9 @@ dependencies = [
     "rdkit==2023.3.2",
 ]
 
+[project.optional-dependencies]
+visualization = ["matplotlib>=3.5"]
+
 [project.scripts]
 fgreact = "fgreact.cli:main"
 

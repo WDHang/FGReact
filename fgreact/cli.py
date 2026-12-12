@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 def main():
-    parser = argparse.ArgumentParser(description="FGReact: EC3 prediction, embeddings and AEFG fragmentation")
+    parser = argparse.ArgumentParser(description="FGReact: EC3 prediction, embeddings, fragmentation and attention")
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("fragment", "predict", "embed"):
         command = commands.add_parser(name)
@@ -25,7 +25,18 @@ def main():
             command.add_argument("--pooling", choices=("pooler", "cls", "mean"), default="pooler")
             command.add_argument("--original-only", action="store_true")
             command.add_argument("--normalize", action="store_true")
+    attention = commands.add_parser("attention", help="Plot attention for one reaction")
+    attention.add_argument("--reaction", required=True)
+    attention.add_argument("--model", required=True, type=Path)
+    attention.add_argument("--output", required=True, type=Path, help="Figure path, such as attention.png")
+    attention.add_argument("--device", default="cpu")
+
     args = parser.parse_args()
+    if args.command == "attention":
+        from .inference import FGReact
+
+        FGReact(args.model, device=args.device).plot_attention(args.reaction, args.output)
+        return
     if args.reaction is not None:
         rows = [dict(reaction_id="example", reaction_smiles=args.reaction)]
     else:

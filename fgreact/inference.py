@@ -11,7 +11,7 @@ from transformers import BertConfig
 
 from ._core.atom_index_bert import BertForSequenceClassificationWithAtomIndexAndTokenExchange
 from ._core.tokenization import SmilesTokenizerWithAtomIndex
-from .fragmentation import validate_reaction
+from .fragmentation import fragment_reaction, validate_reaction
 
 
 def sha256(path):
@@ -95,6 +95,33 @@ class FGReact:
             indices = torch.stack(logits).mean(0).argmax(dim=-1)
             results.extend(self.labels[str(index)] for index in indices.cpu().tolist())
         return results
+
+    @torch.no_grad()
+    def attention(self, reaction):
+        """Return mean CLS attention for each functional-group token in input order."""
+        fragments = fragment_reaction(reaction)
+        tokens = fragments["tokens"]
+        sequence_length = len(tokens) + 2
+        if sequence_length > self.max_length:
+            raise ValueError("Reaction exceeds the model's token limit for attention visualization")
+
+        encoded = self._batch([reaction])
+        if encoded["attention_mask"][0].sum().item() != sequence_length:
+            raise RuntimeError("Model tokens do not match the functional-group sequence")
+        output = self.model.bert(**encoded, output_attentions=True, return_dict=True)
+        cls_rows = torch.stack([layer[0, :, 0, :] for layer in output.attentions])
+        mean_attention = cls_rows.mean(dim=(0, 1)).cpu().tolist()
+        positions = (index for index, token in enumerate(tokens, 1) if token not in (".", ">>"))
+        return [
+            dict(unit, attention=mean_attention[index])
+            for unit, index in zip(fragments["units"], positions)
+        ]
+
+    def plot_attention(self, reaction, output):
+        """Save a molecule-grouped attention chart and return its path."""
+        from ._attention_plot import save_attention
+
+        return save_attention(self.attention(reaction), output)
 
     @staticmethod
     def _check_inputs(reactions, batch_size):

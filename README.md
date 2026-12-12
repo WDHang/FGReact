@@ -27,7 +27,7 @@ weights, vocabulary, and label-map checksums before loading.
 
 ## Usage
 
-Run the examples in order from the repository root. All three use the same reaction.
+Run the examples in order from the repository root. They all use the same reaction.
 
 ### 1. Functional-group fragmentation
 
@@ -98,6 +98,27 @@ print(fingerprints.shape)  # (1, 512)
 `encode` returns a 512-dimensional vector per reaction. By default it averages
 BERT pooler outputs from the original and molecule-reordered views.
 
+### 4. Attention visualization
+
+Install the plotting extra from the repository root.
+
+```bash
+python -m pip install -e '.[visualization]'
+```
+
+```python
+model.plot_attention(reaction, "outputs/attention.png")
+```
+
+![FGReact attention for the example reaction, with highlighted molecular structures and token-level bars](assets/example-attention.png)
+
+*FGReact panel from the manuscript for the same reaction.*
+
+Each bar shows attention from `[CLS]` to a functional-group token in the original
+reaction sequence, averaged across encoder layers and attention heads. The
+groups follow the input molecule order. `model.attention(reaction)` returns
+the token scores and molecule-local atom indices as records.
+
 ## Command-line usage
 
 For batch processing, supply a CSV named `reactions.csv` with `reaction_id` and
@@ -114,6 +135,8 @@ fingerprint output includes a companion `.rows.csv` that maps each vector
 to its reaction ID. Pass `--device cuda` to prediction or fingerprint extraction
 to use a compatible CUDA installation. In Python, set `device="cuda"` when
 creating the model. Both interfaces use CPU by default.
+
+Run `fgreact attention --help` for the single-reaction plotting command.
 
 ## Input format
 

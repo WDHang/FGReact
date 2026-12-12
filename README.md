@@ -130,7 +130,5 @@ the token scores and molecule-local atom indices as records.
 
 ## License
 
-The [MIT license](LICENSE) applies to the original FGReact software and its
-documentation. The [third-party notices](NOTICE) give the applicable terms
-for incorporated upstream code. Model files in `fgreact/models/` and
-datasets are subject to the terms of their respective rights holders.
+FGReact’s original code is licensed under the [MIT License](LICENSE).
+See [NOTICE](NOTICE) for third-party code.

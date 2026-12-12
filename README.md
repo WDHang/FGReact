@@ -25,33 +25,75 @@ from an existing checkout to download the weights. The model configuration,
 vocabulary, and EC3 label map accompany the checkpoint. FGReact verifies the
 weights, vocabulary, and label-map checksums before loading.
 
-## Python usage
+## Usage
 
-Run this example from the repository root. The reaction combines acetaldehyde
-and 3-hydroxybenzaldehyde to form (2S)-2-hydroxy-1-(3-hydroxyphenyl)propan-1-one.
+Run the examples in order from the repository root. All three use the same reaction.
+
+### 1. Functional-group fragmentation
+
+![Reaction structures of acetaldehyde and 3-hydroxybenzaldehyde forming the (2S) product](assets/example-reaction.png)
 
 ```python
-from fgreact import FGReact, fragment_reaction
+from fgreact import fragment_reaction
 
 reaction = "CC=O.O=Cc1cccc(O)c1>>C[C@H](O)C(=O)c1cccc(O)c1"
-model = FGReact("fgreact/models")
-
-ec3 = model.predict([reaction])[0]
-fingerprints = model.encode([reaction])
 fragments = fragment_reaction(reaction)
-
-print(ec3)
-print(fingerprints.shape)
 print(fragments["tokens"])
 ```
 
-- **EC3 prediction.** `predict` returns one EC3 label as a string per reaction.
-- **Reaction fingerprints.** `encode` returns an array with one 512-dimensional
-  vector per reaction, so this example has shape `(1, 512)`. The default
-  averages BERT pooler outputs from the original and molecule-reordered views.
-- **Functional-group fragmentation.** `fragment_reaction` returns the AEFG
-  tokens and molecule-local atom indices for the canonical SMILES in
-  `reactants` and `products`. This function works without model weights.
+| Side | Molecule | Functional-group tokens |
+| --- | --- | --- |
+| Reactant | Acetaldehyde | `C`, `C=O` |
+| Reactant | 3-Hydroxybenzaldehyde | `C=O`, `c1ccccc1`, `cO` |
+| Product | (2S)-2-Hydroxy-1-(3-hydroxyphenyl)propan-1-one | `C`, `CO`, `C=O`, `c1ccccc1`, `cO` |
+
+The annotated output includes atom indices, topological distances, chirality,
+and bond information. Atom indices refer to the canonical SMILES in the
+returned `reactants` and `products` lists. Fragmentation runs without model weights.
+
+<details>
+<summary>Full annotated token sequence</summary>
+
+```json
+[
+  "C:0|d:0",
+  "C=O:2,1|d:2,1^b:1,2,2,4",
+  ".",
+  "C=O:1,0|d:1,0^b:0,1,2,4",
+  "c1ccccc1:2,3,4,5,6,8|d:2,3,4,5,4,3",
+  "cO:7,6|d:5,4",
+  ">>",
+  "C:0|d:0",
+  "CO:2,1|d:2,1^s:1,3",
+  "C=O:4,3|d:3,2^b:3,4,2,4",
+  "c1ccccc1:5,6,7,8,9,11|d:3,4,5,6,5,4",
+  "cO:10,9|d:6,5"
+]
+```
+
+</details>
+
+### 2. EC3 prediction
+
+```python
+from fgreact import FGReact
+
+model = FGReact("fgreact/models")
+ec3 = model.predict([reaction])[0]
+print(ec3)  # 4.1.1
+```
+
+`predict` returns one EC3 label per reaction.
+
+### 3. Reaction fingerprint extraction
+
+```python
+fingerprints = model.encode([reaction])
+print(fingerprints.shape)  # (1, 512)
+```
+
+`encode` returns a 512-dimensional vector per reaction. By default it averages
+BERT pooler outputs from the original and molecule-reordered views.
 
 ## Command-line usage
 

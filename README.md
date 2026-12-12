@@ -1,16 +1,8 @@
 # FGReact
 
-FGReact is a framework for learning biochemical reaction representations using
-functional groups as basic learning units. Atom-environment-based functional-group
-fragmentation (AEFG) converts reaction SMILES into functional-group tokens with
-annotations for atom indices, topological distances, chirality, and bonds.
+## Abstract
 
-A BERT encoder learns relationships among these tokens through masked language
-modeling on chemical reactions and is fine-tuned for third-level Enzyme
-Commission (EC3) classification. During fine-tuning, Molecule Token Swapping
-(MTS) reorders molecules within each reaction side to reduce sensitivity to
-input order. FGReact supports EC3 prediction, reaction fingerprint extraction,
-and inspection of functional-group tokens and their structural annotations.
+The granularity at which chemical information is organized is a fundamental design consideration in reaction representation learning. Although existing approaches predominantly operate at the atomic level, recurring patterns of chemical transformation can often be described in terms of functional groups. Here we introduce FGReact, a framework for biochemical reaction representation learning that uses functional groups as basic learning units. Through pretraining on large-scale chemical reaction data and subsequent adaptation to biochemical reactions, FGReact learns representations that better capture chemical relationships within biochemical reaction space, outperforming the evaluated atom-level baselines in reaction classification and similar reaction retrieval. Furthermore, treating functional groups as basic learning units enables the model to learn reaction information at a structural granularity relevant to chemical transformations, with attention analyses revealing greater attention to functional groups involved in these transformations. These results highlight the importance of aligning the granularity of learning units with the chemical structures that characterize reactions.
 
 ## Installation
 

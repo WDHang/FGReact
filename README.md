@@ -124,11 +124,9 @@ the token scores and molecule-local atom indices as records.
 
 ## Data
 
-| Dataset | Files | Use | Upstream source and license |
-| --- | --- | --- | --- |
-| USPTO | [Train](data/uspto_train.txt.gz), [validation](data/uspto_validation.txt.gz) | Chemical pretraining | [Lowe, Figshare](https://figshare.com/articles/Chemical_reactions_from_US_patents_1976-Sep2016_/5104873) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| FGReact-curated EnzymeMap | [CSV](data/fgreact_enzymemap.csv) | Biochemical fine-tuning and evaluation | [Original EnzymeMap](https://doi.org/10.5281/zenodo.7841781) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Rhea | [CSV](data/rhea_external_ec3.csv) | External EC3 evaluation | [Rhea](https://www.rhea-db.org/help/download) · [CC BY 4.0](https://www.rhea-db.org/help/license-disclaimer) |
+- **USPTO** for chemical pretraining. [Training split](data/uspto_train.txt.gz), [validation split](data/uspto_validation.txt.gz). [Lowe, Figshare](https://figshare.com/articles/Chemical_reactions_from_US_patents_1976-Sep2016_/5104873), [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- **FGReact-curated EnzymeMap** for biochemical fine-tuning and evaluation. [Download CSV](data/fgreact_enzymemap.csv). [Original EnzymeMap](https://doi.org/10.5281/zenodo.7841781), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Rhea** for external EC3 evaluation. [Download CSV](data/rhea_external_ec3.csv). [Rhea source](https://www.rhea-db.org/help/download), [CC BY 4.0](https://www.rhea-db.org/help/license-disclaimer).
 
 ## License
 

@@ -12,7 +12,6 @@ fgreact/models/*
 !fgreact/models/pytorch_model.bin
 !fgreact/models/vocab.txt
 /data/*
-!/data/README.md
 !/data/fgreact_enzymemap.csv
 !/data/rhea_external_ec3.csv
 !/data/uspto_train.txt.gz

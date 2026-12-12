@@ -56,18 +56,18 @@ returned `reactants` and `products` lists. Fragmentation runs without model weig
 
 | Token | Atom indices | Topological distances | Chirality | Bond information |
 | --- | --- | --- | --- | --- |
-| `C` | 0 | 0 | — | — |
-| `C=O` | 2, 1 | 2, 1 | — | 1–2, double |
-| `.` | — | — | — | — |
-| `C=O` | 1, 0 | 1, 0 | — | 0–1, double |
-| `c1ccccc1` | 2, 3, 4, 5, 6, 8 | 2, 3, 4, 5, 4, 3 | — | — |
-| `cO` | 7, 6 | 5, 4 | — | — |
-| `>>` | — | — | — | — |
-| `C` | 0 | 0 | — | — |
-| `CO` | 2, 1 | 2, 1 | 1 (S) | — |
-| `C=O` | 4, 3 | 3, 2 | — | 3–4, double |
-| `c1ccccc1` | 5, 6, 7, 8, 9, 11 | 3, 4, 5, 6, 5, 4 | — | — |
-| `cO` | 10, 9 | 6, 5 | — | — |
+| `C` | 0 | 0 |  |  |
+| `C=O` | 2, 1 | 2, 1 |  | 1–2, double |
+| `.` |  |  |  |  |
+| `C=O` | 1, 0 | 1, 0 |  | 0–1, double |
+| `c1ccccc1` | 2, 3, 4, 5, 6, 8 | 2, 3, 4, 5, 4, 3 |  |  |
+| `cO` | 7, 6 | 5, 4 |  |  |
+| `>>` |  |  |  |  |
+| `C` | 0 | 0 |  |  |
+| `CO` | 2, 1 | 2, 1 | 1 (S) |  |
+| `C=O` | 4, 3 | 3, 2 |  | 3–4, double |
+| `c1ccccc1` | 5, 6, 7, 8, 9, 11 | 3, 4, 5, 6, 5, 4 |  |  |
+| `cO` | 10, 9 | 6, 5 |  |  |
 
 Distances count bonds from atom `0` of each canonical molecule and follow the
 order in the atom-index column. Chirality entries give the atom index and its

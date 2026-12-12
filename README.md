@@ -1,6 +1,6 @@
-# FGReact – Functional-group representations for biochemical reactions
+# FGReact – Functional group representations for biochemical reactions
 
-FGReact learns representations of biochemical reactions using functional groups as its basic units. The model is pretrained on chemical reactions and fine-tuned on biochemical reactions. It supports functional-group fragmentation, reaction fingerprint extraction, EC3 prediction, and attention visualization.
+FGReact learns representations of biochemical reactions using functional groups as its basic units. The model is pretrained on chemical reactions and fine-tuned on biochemical reactions. It supports functional group fragmentation, reaction fingerprint extraction, EC3 prediction, and attention visualization.
 
 ## Installation
 
@@ -32,7 +32,7 @@ reaction. Pass an unmapped reaction SMILES in `reactants>>products` form, with
 `.` between molecules. Model inputs must fit within 512 tokens, including special
 tokens.
 
-### 1. Functional-group fragmentation
+### 1. Functional group fragmentation
 
 ![Reaction structures of acetaldehyde and 3-hydroxybenzaldehyde forming the (2S) product](assets/example-reaction.png)
 
@@ -44,7 +44,7 @@ fragments = fragment_reaction(reaction)
 print(fragments["tokens"])
 ```
 
-| Side | Molecule | Functional-group tokens |
+| Side | Molecule | Functional group tokens |
 | --- | --- | --- |
 | Reactant | Acetaldehyde | `C`, `C=O` |
 | Reactant | 3-Hydroxybenzaldehyde | `C=O`, `c1ccccc1`, `cO` |
@@ -115,7 +115,7 @@ model.plot_attention(reaction, "outputs/attention.png")
 
 ![FGReact attention for the example reaction, with highlighted molecular structures and token-level bars](assets/example-attention.png)
 
-Each bar shows attention from `[CLS]` to a functional-group token in the original
+Each bar shows attention from `[CLS]` to a functional group token in the original
 reaction sequence, averaged across encoder layers and attention heads. The
 groups follow the input molecule order. `model.attention(reaction)` returns
 the token scores and molecule-local atom indices as records.

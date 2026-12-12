@@ -1,8 +1,6 @@
 # FGReact – Functional-group representations for biochemical reactions
 
-FGReact learns representations of biochemical reactions using functional groups as its basic units. It supports functional-group fragmentation, reaction fingerprint extraction, EC3 prediction, and attention visualization.
-
-FGReact is pretrained on chemical reactions and fine-tuned on biochemical reactions.
+FGReact learns representations of biochemical reactions using functional groups as its basic units. The model is pretrained on chemical reactions and fine-tuned on biochemical reactions. It supports functional-group fragmentation, reaction fingerprint extraction, EC3 prediction, and attention visualization.
 
 ## Installation
 

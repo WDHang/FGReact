@@ -27,7 +27,10 @@ weights, vocabulary, and label-map checksums before loading.
 
 ## Usage
 
-Run the examples in order from the repository root. They all use the same reaction.
+Run the Python examples in order from the repository root. They all use the same
+reaction. Pass an unmapped reaction SMILES in `reactants>>products` form, with
+`.` between molecules. Model inputs must fit within 512 tokens, including special
+tokens.
 
 ### 1. Functional-group fragmentation
 
@@ -118,31 +121,6 @@ Each bar shows attention from `[CLS]` to a functional-group token in the origina
 reaction sequence, averaged across encoder layers and attention heads. The
 groups follow the input molecule order. `model.attention(reaction)` returns
 the token scores and molecule-local atom indices as records.
-
-## Command-line usage
-
-For batch processing, supply a CSV named `reactions.csv` with `reaction_id` and
-`reaction_smiles` columns.
-
-```bash
-fgreact predict --model fgreact/models --input reactions.csv --output outputs/ec3_predictions.json
-fgreact embed --model fgreact/models --input reactions.csv --output outputs/reaction_vectors.npy
-fgreact fragment --input reactions.csv --output outputs/fragments.json
-```
-
-The EC3 JSON output contains one `ec3` field per reaction. The
-fingerprint output includes a companion `.rows.csv` that maps each vector
-to its reaction ID. Pass `--device cuda` to prediction or fingerprint extraction
-to use a compatible CUDA installation. In Python, set `device="cuda"` when
-creating the model. Both interfaces use CPU by default.
-
-Run `fgreact attention --help` for the single-reaction plotting command.
-
-## Input format
-
-Use unmapped reaction SMILES in `reactants>>products` form, with `.` between
-molecules. For prediction and fingerprint extraction, use reactions that fit
-the checkpoint's 512-token limit, including special tokens.
 
 ## Data
 

@@ -34,6 +34,9 @@ tokens.
 
 ### 1. Functional group fragmentation
 
+The AEFG module (atom-environment-based functional group fragmentation) converts
+reaction SMILES into functional group tokens.
+
 ![Reaction structures of acetaldehyde and 3-hydroxybenzaldehyde forming the (2S) product](assets/example-reaction.png)
 
 ```python

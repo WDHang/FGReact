@@ -52,24 +52,27 @@ and bond information. Atom indices refer to the canonical SMILES in the
 returned `reactants` and `products` lists. Fragmentation runs without model weights.
 
 <details>
-<summary>Full annotated token sequence</summary>
+<summary>Annotated token sequence</summary>
 
-```json
-[
-  "C:0|d:0",
-  "C=O:2,1|d:2,1^b:1,2,2,4",
-  ".",
-  "C=O:1,0|d:1,0^b:0,1,2,4",
-  "c1ccccc1:2,3,4,5,6,8|d:2,3,4,5,4,3",
-  "cO:7,6|d:5,4",
-  ">>",
-  "C:0|d:0",
-  "CO:2,1|d:2,1^s:1,3",
-  "C=O:4,3|d:3,2^b:3,4,2,4",
-  "c1ccccc1:5,6,7,8,9,11|d:3,4,5,6,5,4",
-  "cO:10,9|d:6,5"
-]
-```
+| Token | Atom indices | Topological distances | Chirality | Bond information |
+| --- | --- | --- | --- | --- |
+| `C` | 0 | 0 | — | — |
+| `C=O` | 2, 1 | 2, 1 | — | 1–2, double, none |
+| `.` | — | — | — | — |
+| `C=O` | 1, 0 | 1, 0 | — | 0–1, double, none |
+| `c1ccccc1` | 2, 3, 4, 5, 6, 8 | 2, 3, 4, 5, 4, 3 | — | — |
+| `cO` | 7, 6 | 5, 4 | — | — |
+| `>>` | — | — | — | — |
+| `C` | 0 | 0 | — | — |
+| `CO` | 2, 1 | 2, 1 | 1 (S) | — |
+| `C=O` | 4, 3 | 3, 2 | — | 3–4, double, none |
+| `c1ccccc1` | 5, 6, 7, 8, 9, 11 | 3, 4, 5, 6, 5, 4 | — | — |
+| `cO` | 10, 9 | 6, 5 | — | — |
+
+Distances count bonds from atom `0` of each canonical molecule and follow the
+order in the atom-index column. Chirality entries give the atom index and its
+configuration. Bond entries give the atom pair, bond type, and stereochemistry.
+The `.` rows separate molecules, and `>>` separates the two reaction sides.
 
 </details>
 

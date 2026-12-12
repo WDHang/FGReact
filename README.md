@@ -22,7 +22,7 @@ from the repository root.
 
 ## Model weights
 
-The seed-3407, epoch-77 checkpoint is in `fgreact/models/`. Run `git lfs pull`
+The model checkpoint is in `fgreact/models/`. Run `git lfs pull`
 from an existing checkout to download the weights. The model configuration,
 vocabulary, and EC3 label map accompany the checkpoint. FGReact verifies the
 weights, vocabulary, and label-map checksums before loading.
@@ -81,8 +81,9 @@ the checkpoint's 512-token limit, including special tokens.
 ## Data
 
 The [data directory](data/README.md) contains the USPTO chemical pretraining
-splits, the EnzymeMap seed-3407 split, and the external Rhea EC3 evaluation set.
-It lists the file formats, reaction counts, sources, and applicable data terms.
+splits, the FGReact-curated EnzymeMap dataset, and the external Rhea EC3
+evaluation set.
+It lists the file formats, sources, and applicable data terms.
 
 ## License
 

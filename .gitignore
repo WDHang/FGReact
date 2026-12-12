@@ -13,7 +13,7 @@ fgreact/models/*
 !fgreact/models/vocab.txt
 /data/*
 !/data/README.md
-!/data/enzymemap_seed_3407.csv
+!/data/fgreact_enzymemap.csv
 !/data/rhea_external_ec3.csv
 !/data/uspto_train.txt.gz
 !/data/uspto_validation.txt.gz

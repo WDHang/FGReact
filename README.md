@@ -131,4 +131,3 @@ the token scores and molecule-local atom indices as records.
 ## License
 
 FGReact’s original code is licensed under the [MIT License](LICENSE).
-See [NOTICE](NOTICE) for third-party code.

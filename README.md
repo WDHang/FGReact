@@ -1,8 +1,16 @@
 # FGReact
 
-FGReact applies functional-group tokenization to biochemical reactions. It
-predicts third-level Enzyme Commission (EC3) classes, extracts 512-dimensional
-reaction fingerprints, and exposes the underlying functional-group fragmentation.
+FGReact is a framework for learning biochemical reaction representations using
+functional groups as basic learning units. Atom-environment-based functional-group
+fragmentation (AEFG) converts reaction SMILES into functional-group tokens with
+annotations for atom indices, topological distances, chirality, and bonds.
+
+A BERT encoder learns relationships among these tokens through masked language
+modeling on chemical reactions and is fine-tuned for third-level Enzyme
+Commission (EC3) classification. During fine-tuning, Molecule Token Swapping
+(MTS) reorders molecules within each reaction side to reduce sensitivity to
+input order. FGReact supports EC3 prediction, reaction fingerprint extraction,
+and inspection of functional-group tokens and their structural annotations.
 
 ## Installation
 
@@ -50,7 +58,7 @@ print(fragments["tokens"])
 - **EC3 prediction.** `predict` returns one EC3 label as a string per reaction.
 - **Reaction fingerprints.** `encode` returns an array with one 512-dimensional
   vector per reaction, so this example has shape `(1, 512)`. The default
-  averages BERT pooler outputs from the original and CTS-swapped views.
+  averages BERT pooler outputs from the original and molecule-reordered views.
 - **Functional-group fragmentation.** `fragment_reaction` returns the AEFG
   tokens and molecule-local atom indices for the canonical SMILES in
   `reactants` and `products`. This function works without model weights.

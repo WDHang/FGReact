@@ -36,8 +36,7 @@ pretrained_model, tokenizer = load_pretrained_model("fgreact/models/pretrained")
 
 Run the Python examples in order from the repository root. They all use the same
 reaction. Pass an unmapped reaction SMILES in `reactants>>products` form, with
-`.` between molecules. Model inputs must fit within 512 tokens, including special
-tokens.
+`.` between molecules.
 
 ### 1. Functional group fragmentation
 

@@ -6,6 +6,9 @@ __pycache__/
 build/
 dist/
 outputs/
+.cache/
+cache_dir/
+runs/
 fgreact/models/*
 !fgreact/models/config.json
 !fgreact/models/label_map.json
@@ -14,6 +17,9 @@ fgreact/models/*
 !fgreact/models/pretrained/
 fgreact/models/pretrained/*
 !fgreact/models/pretrained/config.json
+!fgreact/models/pretrained/model_args.json
+!fgreact/models/pretrained/tokenizer_config.json
+!fgreact/models/pretrained/special_tokens_map.json
 !fgreact/models/pretrained/pytorch_model.bin
 !fgreact/models/pretrained/vocab.txt
 /data/*

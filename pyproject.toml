@@ -17,6 +17,24 @@ dependencies = [
 
 [project.optional-dependencies]
 visualization = ["matplotlib>=3.5"]
+training = [
+    "simpletransformers==0.61.13",
+    "pandas==1.3.5",
+    "scikit-learn==1.0.2",
+    "scipy==1.9.3",
+    "datasets==2.7.1",
+    "pyarrow==10.0.1",
+    "fsspec==2022.11.0",
+    "huggingface-hub==0.11.1",
+    "protobuf==3.20.1",
+    "tensorboard==2.11.0",
+    "tensorboardX==2.5.1",
+    "wandb==0.17.0",
+    "streamlit==1.15.2",
+    "altair==4.2.2",
+    "sentencepiece==0.1.97",
+    "setuptools<81",
+]
 
 [project.scripts]
 fgreact = "fgreact.cli:main"

@@ -144,7 +144,7 @@ python -m fgreact.train pretrain --fp16
 
 ### Fine-tuning
 
-Fine-tune on EnzymeMap from the bundled pretrained weights.
+Fine-tune on EnzymeMap using pretrained weights.
 
 ```bash
 python -m fgreact.train finetune

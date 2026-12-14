@@ -41,6 +41,7 @@ fgreact = "fgreact.cli:main"
 
 [tool.setuptools]
 include-package-data = false
+license-files = ["LICENSE", "licenses/third-party.txt"]
 
 [tool.setuptools.packages.find]
 include = ["fgreact", "fgreact.*"]

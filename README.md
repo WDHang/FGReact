@@ -142,6 +142,8 @@ gzip -dk data/uspto_train.txt.gz data/uspto_validation.txt.gz
 python -m fgreact.train pretrain --fp16
 ```
 
+For CPU pretraining, run `python -m fgreact.train pretrain --device cpu`.
+
 ### Fine-tuning
 
 Fine-tune on EnzymeMap using pretrained weights.
@@ -150,8 +152,7 @@ Fine-tune on EnzymeMap using pretrained weights.
 python -m fgreact.train finetune
 ```
 
-To use your own pretrained weights, add `--model-path outputs/pretraining/best_model`.
-For CPU training, add `--device cpu` and omit `--fp16` from the pretraining command.
+To use weights from your own pretraining run, add `--model-path outputs/pretraining/best_model`.
 
 ## License
 

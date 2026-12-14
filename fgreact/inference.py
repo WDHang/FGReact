@@ -9,7 +9,10 @@ import numpy as np
 import torch
 from transformers import BertConfig
 
-from ._core.atom_index_bert import BertForSequenceClassificationWithAtomIndexAndTokenExchange
+from ._core.atom_index_bert import (
+    BertForMaskedLMWithAtomIndex,
+    BertForSequenceClassificationWithAtomIndexAndTokenExchange,
+)
 from ._core.tokenization import SmilesTokenizerWithAtomIndex
 from .fragmentation import fragment_reaction, validate_reaction
 
@@ -22,39 +25,67 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def _bundle_config(model_dir, required_assets):
+    config = BertConfig.from_json_file(str(model_dir / "config.json"))
+    settings = getattr(config, "fgreact", None)
+    if not isinstance(settings, dict):
+        raise ValueError("Missing FGReact settings in config.json")
+    checksums = settings.get("sha256", {})
+    if not isinstance(checksums, dict) or set(checksums) != required_assets:
+        raise ValueError("Missing model asset checksums in config.json")
+    lfs_header = b"version https://git-lfs.github.com/spec/v1\n"
+    with (model_dir / "pytorch_model.bin").open("rb") as weights:
+        if weights.read(len(lfs_header)) == lfs_header:
+            raise ValueError("Model weights need to be downloaded. Run git lfs pull from the repository root.")
+    for filename, expected in checksums.items():
+        if sha256(model_dir / filename) != expected:
+            raise ValueError("Model bundle checksum mismatch: " + filename)
+    return config
+
+
+def _bundle_tokenizer(model_dir, config):
+    tokenizer = SmilesTokenizerWithAtomIndex(str(model_dir / "vocab.txt"), do_lower_case=False)
+    if len(tokenizer) != config.vocab_size:
+        raise ValueError("Vocabulary size differs from checkpoint configuration")
+    return tokenizer
+
+
+def _load_weights(model, model_dir):
+    weights = str(model_dir / "pytorch_model.bin")
+    try:
+        state = torch.load(weights, map_location="cpu", weights_only=True)
+    except TypeError:
+        warnings.warn("This Torch version lacks weights_only loading; use trusted model bundles only")
+        state = torch.load(weights, map_location="cpu")
+    model.load_state_dict(state, strict=True)
+
+
+def load_pretrained_model(model_dir, *, device="cpu"):
+    """Return the pretrained FGReact masked language model and tokenizer."""
+    model_dir = Path(model_dir)
+    config = _bundle_config(model_dir, {"pytorch_model.bin", "vocab.txt"})
+    tokenizer = _bundle_tokenizer(model_dir, config)
+    model = BertForMaskedLMWithAtomIndex(config)
+    _load_weights(model, model_dir)
+    return model.to(torch.device(device)).eval(), tokenizer
+
+
 class FGReact:
     """Load a trusted, exported FGReact EC3 bundle on CPU or CUDA."""
 
     def __init__(self, model_dir, device="cpu"):
         self.model_dir = Path(model_dir)
-        self.config = BertConfig.from_json_file(str(self.model_dir / "config.json"))
-        settings = getattr(self.config, "fgreact", None)
-        if not isinstance(settings, dict):
-            raise ValueError("Missing FGReact settings in config.json")
-        checksums = settings.get("sha256", {})
-        if set(checksums) != {"label_map.json", "pytorch_model.bin", "vocab.txt"}:
-            raise ValueError("Missing model asset checksums in config.json")
-        for filename, expected in checksums.items():
-            if sha256(self.model_dir / filename) != expected:
-                raise ValueError("Model bundle checksum mismatch: " + filename)
-        self.max_length = settings.get("max_length")
+        self.config = _bundle_config(self.model_dir, {"label_map.json", "pytorch_model.bin", "vocab.txt"})
+        self.max_length = self.config.fgreact.get("max_length")
         if not isinstance(self.max_length, int) or not 2 <= self.max_length <= self.config.max_position_embeddings:
             raise ValueError("Invalid FGReact max_length in config.json")
         self.labels = json.loads((self.model_dir / "label_map.json").read_text())
         if set(self.labels) != {str(index) for index in range(self.config.num_labels)}:
             raise ValueError("EC3 label map does not cover the classifier outputs")
-        self.tokenizer = SmilesTokenizerWithAtomIndex(str(self.model_dir / "vocab.txt"), do_lower_case=False)
-        if len(self.tokenizer) != self.config.vocab_size:
-            raise ValueError("Vocabulary size differs from checkpoint configuration")
+        self.tokenizer = _bundle_tokenizer(self.model_dir, self.config)
         self.device = torch.device(device)
         self.model = BertForSequenceClassificationWithAtomIndexAndTokenExchange(self.config)
-        checkpoint = str(self.model_dir / "pytorch_model.bin")
-        try:
-            state = torch.load(checkpoint, map_location="cpu", weights_only=True)
-        except TypeError:
-            warnings.warn("This Torch version lacks weights_only loading; use trusted model bundles only")
-            state = torch.load(checkpoint, map_location="cpu")
-        self.model.load_state_dict(state, strict=True)
+        _load_weights(self.model, self.model_dir)
         self.model.DOT_TOKEN_ID = self.tokenizer.convert_tokens_to_ids(".")
         self.model.ARROW_TOKEN_ID = self.tokenizer.convert_tokens_to_ids(">>")
         self.model.CLS_TOKEN_ID = self.tokenizer.cls_token_id

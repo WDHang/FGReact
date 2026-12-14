@@ -20,10 +20,17 @@ from the repository root.
 
 ## Model weights
 
-The model checkpoint is in `fgreact/models/`. Run `git lfs pull`
-from an existing checkout to download the weights. The model configuration,
-vocabulary, and EC3 label map accompany the checkpoint. FGReact verifies the
-weights, vocabulary, and label-map checksums before loading.
+Run `git lfs pull` from the repository root to download the model weights.
+
+- **Pretrained model (MLM)** in `fgreact/models/pretrained/`.
+- **Fine-tuned model (EC3)** in `fgreact/models/`. Load it with
+  `FGReact("fgreact/models")` for the examples below.
+
+```python
+from fgreact import load_pretrained_model
+
+pretrained_model, tokenizer = load_pretrained_model("fgreact/models/pretrained")
+```
 
 ## Usage
 

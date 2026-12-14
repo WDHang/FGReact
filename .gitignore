@@ -11,6 +11,11 @@ fgreact/models/*
 !fgreact/models/label_map.json
 !fgreact/models/pytorch_model.bin
 !fgreact/models/vocab.txt
+!fgreact/models/pretrained/
+fgreact/models/pretrained/*
+!fgreact/models/pretrained/config.json
+!fgreact/models/pretrained/pytorch_model.bin
+!fgreact/models/pretrained/vocab.txt
 /data/*
 !/data/fgreact_enzymemap.csv
 !/data/rhea_external_ec3.csv

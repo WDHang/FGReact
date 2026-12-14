@@ -18,6 +18,8 @@ conda activate fgreact
 With a compatible Python 3.8–3.10 environment, run `python -m pip install -e .`
 from the repository root.
 
+For training, run `python -m pip install -e '.[training]'` from the repository root.
+
 ## Model weights
 
 Run `git lfs pull` from the repository root to download the model weights.
@@ -135,12 +137,6 @@ the token scores and molecule-local atom indices as records.
 - **Rhea** for external EC3 evaluation. [Download CSV](data/rhea_external_ec3.csv). [Rhea source](https://www.rhea-db.org/help/download), [CC BY 4.0](https://www.rhea-db.org/help/license-disclaimer).
 
 ## Training
-
-From the repository root, install the training dependencies.
-
-```bash
-python -m pip install -e '.[training]'
-```
 
 ### Pretraining
 

@@ -2,31 +2,35 @@
 
 **FGReact** is a reaction representation learning framework that uses functional groups as the fundamental learning units for biochemical reactions. Pretrained on chemical reactions and fine-tuned on biochemical reactions, FGReact provides tools for functional group fragmentation, reaction fingerprint extraction, EC classification at the third level (EC3), and attention visualization. The learned reaction fingerprints can be used for downstream tasks, including reaction similarity search and joint enzyme–reaction modeling.
 
+[Installation](#installation) · [Model weights](#model-weights) · [Usage](#usage) · [Data](#data) · [Training](#training)
+
 ## Installation
 
-Install [Git LFS](https://git-lfs.com/) before cloning. The Conda environment
-uses Python 3.9.
+Download and extract the [complete release package](https://github.com/WDHang/FGReact/releases/download/v0.1.0/FGReact-v0.1.0-full.zip), or clone the repository with [Git LFS](https://git-lfs.com/).
 
 ```bash
 git lfs install
 git clone https://github.com/WDHang/FGReact.git
 cd FGReact
+git lfs pull
+```
+
+From the FGReact directory, create and activate the Python 3.9 environment.
+
+```bash
 conda env create -f environment.yml
 conda activate fgreact
 ```
 
-With a compatible Python 3.8–3.10 environment, run `python -m pip install -e .`
-from the repository root.
+In an existing Python 3.8–3.10 environment, run `python -m pip install -e .`.
 
-For training, run `python -m pip install -e '.[training]'` from the repository root.
+- For attention visualization, run `python -m pip install -e '.[visualization]'`.
+- For training, run `python -m pip install -e '.[training]'`.
 
 ## Model weights
 
-Run `git lfs pull` from the repository root to download the model weights.
-
-- **Pretrained model (MLM)** in `fgreact/models/pretrained/`.
-- **Fine-tuned model (EC3)** in `fgreact/models/`. Load it with
-  `FGReact("fgreact/models")` for the examples below.
+- **Pretrained model (MLM)** for fine-tuning. [fgreact/models/pretrained/](fgreact/models/pretrained/)
+- **Fine-tuned model (EC3)** for EC prediction, reaction fingerprints, and attention visualization. [fgreact/models/](fgreact/models/)
 
 ```python
 from fgreact import load_pretrained_model
@@ -36,9 +40,8 @@ pretrained_model, tokenizer = load_pretrained_model("fgreact/models/pretrained")
 
 ## Usage
 
-Run the Python examples in order from the repository root. They all use the same
-reaction. Pass an unmapped reaction SMILES in `reactants>>products` form, with
-`.` between molecules.
+Run the Python examples in order from the FGReact directory. They share one
+unmapped reaction SMILES in `reactants>>products` form, with `.` between molecules.
 
 ### 1. Functional group fragmentation
 
@@ -112,12 +115,6 @@ print(fingerprints.shape)  # (1, 512)
 `encode` returns a 512-dimensional fingerprint per reaction.
 
 ### 4. Attention visualization
-
-Install the plotting extra from the repository root.
-
-```bash
-python -m pip install -e '.[visualization]'
-```
 
 ```python
 model.plot_attention(reaction, "outputs/attention.png")

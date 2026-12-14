@@ -139,7 +139,7 @@ Extract the USPTO splits and start pretraining on CUDA.
 
 ```bash
 gzip -dk data/uspto_train.txt.gz data/uspto_validation.txt.gz
-python -m fgreact.train pretrain --fp16
+python -m fgreact.train pretrain
 ```
 
 For CPU pretraining, run `python -m fgreact.train pretrain --device cpu`.

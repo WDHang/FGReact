@@ -52,13 +52,17 @@ def parse_args(argv=None):
     parser.add_argument("--max-atom-idx", type=int, default=560)
     parser.add_argument("--max-distance", type=int, default=360)
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
-    parser.add_argument("--fp16", action="store_true")
+    precision = parser.add_mutually_exclusive_group()
+    precision.add_argument("--fp16", action="store_true", help="Use mixed precision on CUDA (default).")
+    precision.add_argument("--no-fp16", dest="fp16", action="store_false", help="Use FP32 on CUDA.")
+    parser.set_defaults(fp16=True)
     parser.add_argument("--no-cache", action="store_true")
     return parser.parse_args(argv)
 
 
 def main(argv=None):
     cli_args = parse_args(argv)
+    use_cuda = cli_args.device == "cuda"
     os.makedirs(cli_args.output_dir, exist_ok=True)
 
     model_args = {
@@ -66,7 +70,7 @@ def main(argv=None):
         "vocab_path": cli_args.vocab_path,
         "train_batch_size": cli_args.batch_size,
         "manual_seed": cli_args.seed,
-        "fp16": cli_args.fp16,
+        "fp16": use_cuda and cli_args.fp16,
         "num_train_epochs": cli_args.epochs,
         "max_seq_length": cli_args.max_seq_length,
         "evaluate_during_training": True,
@@ -86,7 +90,7 @@ def main(argv=None):
         max_atom_idx=cli_args.max_atom_idx,
         max_distance=cli_args.max_distance,
         args=model_args,
-        use_cuda=cli_args.device == "cuda",
+        use_cuda=use_cuda,
     )
     model.train_model(train_file=cli_args.train_file, eval_file=cli_args.eval_file)
 

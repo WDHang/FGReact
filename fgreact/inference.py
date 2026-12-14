@@ -43,8 +43,8 @@ def _bundle_config(model_dir, required_assets):
     return config
 
 
-def _bundle_tokenizer(model_dir, config):
-    tokenizer = SmilesTokenizerWithAtomIndex(str(model_dir / "vocab.txt"), do_lower_case=False)
+def _bundle_tokenizer(vocab_path, config):
+    tokenizer = SmilesTokenizerWithAtomIndex(str(vocab_path), do_lower_case=False)
     if len(tokenizer) != config.vocab_size:
         raise ValueError("Vocabulary size differs from checkpoint configuration")
     return tokenizer
@@ -64,7 +64,7 @@ def load_pretrained_model(model_dir, *, device="cpu"):
     """Return the pretrained FGReact masked language model and tokenizer."""
     model_dir = Path(model_dir)
     config = _bundle_config(model_dir, {"pytorch_model.bin", "vocab.txt"})
-    tokenizer = _bundle_tokenizer(model_dir, config)
+    tokenizer = _bundle_tokenizer(model_dir / "vocab.txt", config)
     model = BertForMaskedLMWithAtomIndex(config)
     _load_weights(model, model_dir)
     return model.to(torch.device(device)).eval(), tokenizer
@@ -82,7 +82,7 @@ class FGReact:
         self.labels = json.loads((self.model_dir / "label_map.json").read_text())
         if set(self.labels) != {str(index) for index in range(self.config.num_labels)}:
             raise ValueError("EC3 label map does not cover the classifier outputs")
-        self.tokenizer = _bundle_tokenizer(self.model_dir, self.config)
+        self.tokenizer = _bundle_tokenizer(self.model_dir / "vocab.txt", self.config)
         self.device = torch.device(device)
         self.model = BertForSequenceClassificationWithAtomIndexAndTokenExchange(self.config)
         _load_weights(self.model, self.model_dir)

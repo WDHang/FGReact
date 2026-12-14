@@ -136,6 +136,30 @@ the token scores and molecule-local atom indices as records.
 - **EnzymeMap** for biochemical fine-tuning and evaluation. [Download CSV](data/fgreact_enzymemap.csv). [Original EnzymeMap](https://doi.org/10.5281/zenodo.7841781), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Rhea** for external EC3 evaluation. [Download CSV](data/rhea_external_ec3.csv). [Rhea source](https://www.rhea-db.org/help/download), [CC BY 4.0](https://www.rhea-db.org/help/license-disclaimer).
 
+## Training
+
+Run from the repository root after installation and `git lfs pull`.
+
+```bash
+python -m fgreact.train pretrain --device cuda --fp16
+python -m fgreact.train finetune --device cuda --pretrained-model outputs/pretraining/best_model
+```
+
+Pretraining initializes a model from the bundled configuration and vocabulary
+and learns from the USPTO splits using masked functional group tokens.
+Fine-tuning uses the EnzymeMap training and validation splits for EC3
+classification with compound token swapping. Omit `--pretrained-model` to
+fine-tune from the bundled pretrained weights. For CPU runs, use `--device cpu`
+and leave off `--fp16`.
+
+Use `--train-data` and `--validation-data` for custom pretraining inputs, or
+`--data` for a fine-tuning CSV with `reaction_smiles`, `ec3`, `label_id`, and
+`split` columns. Inputs over `--max-length` are counted and skipped. Each run
+writes checkpoints and validation metrics to a new directory selected with
+`--output`. The `best_model/` bundle is selected by validation loss for
+pretraining and validation accuracy for fine-tuning.
+Run either subcommand with `--help` to see its arguments.
+
 ## License
 
 FGReact’s original code is licensed under the [MIT License](LICENSE).

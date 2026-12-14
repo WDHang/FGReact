@@ -123,9 +123,7 @@ model.plot_attention(reaction, "outputs/attention.png")
 ![FGReact attention for the example reaction, with highlighted molecular structures and token-level bars](assets/example-attention.png)
 
 Each bar shows attention from `[CLS]` to a functional group token in the original
-reaction sequence, averaged across encoder layers and attention heads. The
-groups follow the input molecule order. `model.attention(reaction)` returns
-the token scores and molecule-local atom indices as records.
+reaction sequence, averaged across encoder layers and attention heads.
 
 ## Data
 

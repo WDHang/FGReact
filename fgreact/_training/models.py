@@ -7,8 +7,6 @@ __all__ = ['logger', 'SmilesLanguageModelingModel', 'SmilesClassificationModel',
            'AtomIndexMLMDataset', 'AtomIndexClassificationDataset']
 
 
-# Cell
-# optional
 
 import os
 import numpy as np
@@ -48,18 +46,14 @@ except ImportError:
 from .._core.tokenization import SmilesTokenizer, SmilesTokenizerWithAtomIndex
 
 
-# from .tokenization import SmilesTokenizer
 logger = logging.getLogger(__name__)
 
 try:
     import simpletransformers
-    # The original results were obtained with simpletransformers==0.34.4 and transformers==2.11.0")
 except ImportError:
     raise ImportError('To use this extension, please install simpletransformers ( "pip install simpletransformers==0.61.13"')
 
 
-# Cell
-# optional
 from simpletransformers.config.global_args import global_args
 from simpletransformers.language_modeling import (
     LanguageModelingModel
@@ -80,21 +74,7 @@ class SmilesLanguageModelingModel(LanguageModelingModel):
         **kwargs,
     ):
 
-        """
-        Initializes a LanguageModelingModel.
-        Main difference to https://github.com/ThilinaRajapakse/simpletransformers/blob/master/simpletransformers/classification/classification_model.py
-        is that it uses a SmilesTokenizer instead of the original Tokenizer.
-        Args:
-            model_type: The type of model bert (other model types could be implemented)
-            model_name: Default Transformer model name or path to a directory containing Transformer model file (pytorch_nodel.bin).
-            generator_name (optional): A pretrained model name or path to a directory containing an ELECTRA generator model.
-            discriminator_name (optional): A pretrained model name or path to a directory containing an ELECTRA discriminator model.
-            args (optional): Default args will be used if this parameter is not provided. If provided, it should be a dict containing the args that should be changed in the default args.
-            train_files (optional): List of files to be used when training the tokenizer.
-            use_cuda (optional): Use GPU if available. Setting to False will force model to use CPU only.
-            cuda_device (optional): Specific GPU that should be used. Will use the first available GPU by default.
-            **kwargs (optional): For providing proxies, force_download, resume_download, cache_dir and other options specific to the 'from_pretrained' implementation where this will be supplied.
-        """  # noqa: ignore flake8"
+        """Initialize a language model with the SMILES tokenizer."""
 
         MODEL_CLASSES = {
             "bert": (BertConfig, BertForMaskedLM, SmilesTokenizer),
@@ -318,7 +298,6 @@ class SmilesLanguageModelingModel(LanguageModelingModel):
             self.args.wandb_project = None
 
 
-# Cell
 
 from simpletransformers.config.model_args import ClassificationArgs
 from simpletransformers.classification import ClassificationModel
@@ -348,28 +327,7 @@ class SmilesClassificationModel(ClassificationModel):
         **kwargs,
     ):
 
-        """
-        Initializes a SmilesClassificationModel model.
-
-        Main difference to https://github.com/ThilinaRajapakse/simpletransformers/blob/master/simpletransformers/classification/classification_model.py
-        is that it uses a SmilesTokenizer instead of the original Tokenizer
-
-        Args:
-            model_type: The type of model (bert, xlnet, xlm, roberta, distilbert)
-            model_name: The exact architecture and trained weights to use. This may be a Hugging Face Transformers compatible pre-trained model, a community model, or the path to a directory containing model files.
-            tokenizer_type: The type of tokenizer (auto, bert, xlnet, xlm, roberta, distilbert, etc.) to use. If a string is passed, Simple Transformers will try to initialize a tokenizer class from the available MODEL_CLASSES.
-                                Alternatively, a Tokenizer class (subclassed from PreTrainedTokenizer) can be passed.
-            tokenizer_name: The name/path to the tokenizer. If the tokenizer_type is not specified, the model_type will be used to determine the type of the tokenizer.
-            num_labels (optional): The number of labels or classes in the dataset.
-            weight (optional): A list of length num_labels containing the weights to assign to each label for loss calculation.
-            args (optional): Default args will be used if this parameter is not provided. If provided, it should be a dict containing the args that should be changed in the default args.
-            use_cuda (optional): Use GPU if available. Setting to False will force model to use CPU only.
-            cuda_device (optional): Specific GPU that should be used. Will use the first available GPU by default.
-            onnx_execution_provider (optional): ExecutionProvider to use with ONNX Runtime. Will use CUDA (if use_cuda) or CPU (if use_cuda is False) by default
-            freeze_encoder (optional): Do not train encoder (default: False).
-            freeze_all_but_one (optional): Only train last encoder layer (default: False).
-            **kwargs (optional): For providing proxies, force_download, resume_download, cache_dir and other options specific to the 'from_pretrained' implementation where this will be supplied.
-        """  # noqa: ignore flake8"
+        """Initialize a classifier with the SMILES tokenizer."""
 
         MODEL_CLASSES = {
             "bert": (BertConfig, BertForSequenceClassification, SmilesTokenizer),
@@ -603,7 +561,6 @@ class SmilesClassificationModel(ClassificationModel):
                     continue
                 param.requires_grad = False
 
-# Cell
 # ============================================================================
 # ATOM INDEX MODELS - Extended models that learn atom position information
 # ============================================================================
@@ -2415,12 +2372,10 @@ class SmilesClassificationModelWithAtomIndex(ClassificationModel):
 
 class SmilesClassificationModelWithAtomIndexAndTokenExchange(SmilesClassificationModelWithAtomIndex):
     """
-    Classification Model with Atom Index, Distance Support AND Token Exchange Augmentation.
+    Train an atom-aware classifier using compound token swapping.
 
-    This model extends SmilesClassificationModelWithAtomIndex to use token exchange
-
-    for order-invariant learning. It swaps reactants and products in reaction SMILES
-    and averages the classification loss from both original and augmented inputs.
+    Reorder molecules within each side of the reaction and average the losses
+    for the original and reordered inputs.
     """
 
     def __init__(

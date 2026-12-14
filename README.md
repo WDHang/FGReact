@@ -136,7 +136,7 @@ the token scores and molecule-local atom indices as records.
 
 ## Training
 
-Install the training dependencies from the repository root.
+From the repository root, install the training dependencies.
 
 ```bash
 python -m pip install -e '.[training]'
@@ -144,8 +144,7 @@ python -m pip install -e '.[training]'
 
 ### Pretraining
 
-Extract the USPTO splits and run the original masked language model training
-with synchronized masking of functional groups and their structural annotations.
+Extract the USPTO splits and start pretraining on CUDA.
 
 ```bash
 gzip -dk data/uspto_train.txt.gz data/uspto_validation.txt.gz
@@ -154,16 +153,14 @@ python -m fgreact.train pretrain --fp16
 
 ### Fine-tuning
 
-Run the original EC3 training with compound token swapping on the EnzymeMap
-split. The default initialization uses the released pretrained weights.
+Fine-tune on EnzymeMap from the bundled pretrained weights.
 
 ```bash
 python -m fgreact.train finetune
 ```
 
-Pass `--model-path outputs/pretraining/best_model` to use weights from your own
-pretraining run. Pass `--device cpu` for a CPU run and omit `--fp16` during
-pretraining. Each command supports `--help` for data, model and output paths.
+To use your own pretrained weights, add `--model-path outputs/pretraining/best_model`.
+For CPU training, add `--device cpu` and omit `--fp16` from the pretraining command.
 
 ## License
 

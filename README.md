@@ -88,7 +88,7 @@ The `.` rows separate molecules, and `>>` separates the two reaction sides.
 
 </details>
 
-### 2. EC3 prediction
+### 2. EC prediction
 
 ```python
 from fgreact import FGReact
@@ -100,7 +100,7 @@ print(ec3)  # 4.1.1
 
 `predict` returns one EC3 label per reaction.
 
-### 3. Reaction fingerprint extraction
+### 3. Reaction fingerprint
 
 ```python
 fingerprints = model.encode([reaction])

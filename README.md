@@ -107,8 +107,7 @@ fingerprints = model.encode([reaction])
 print(fingerprints.shape)  # (1, 512)
 ```
 
-`encode` returns a 512-dimensional vector per reaction. By default it averages
-BERT pooler outputs from the original and molecule-reordered views.
+`encode` returns a 512-dimensional fingerprint per reaction.
 
 ### 4. Attention visualization
 
